@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="한국어를 러시아어로 빠르고 간편하게 번역하는 모던 번역기입니다.">
+    <title>한-러 모던 번역기 (Korean to Russian Translator)</title>
+    <!-- Google Fonts 적용 (Inter 및 Outfit 폰트) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- CSS 스타일시트 링크 -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- 메인 컨테이너 -->
+    <main class="app-container" id="appContainer">
+        <!-- 헤더 영역 -->
+        <header class="app-header" id="appHeader">
+            <div class="logo-area">
+                <span class="logo-icon">🌐</span>
+                <h1 id="appTitle">한-러 모던 번역기</h1>
+            </div>
+            <p class="app-subtitle">Korean to Russian Translator</p>
+        </header>
+
+        <!-- 번역 카드 섹션 -->
+        <section class="translator-card" id="translatorCard">
+            <!-- 입력 영역 (한국어) -->
+            <div class="input-panel" id="inputPanel">
+                <div class="panel-header">
+                    <span class="lang-badge">한국어 (Korean)</span>
+                    <button type="button" class="btn-clear" id="btnClear" title="입력창 비우기">초기화</button>
+                </div>
+                <textarea id="sourceText" placeholder="번역할 한국어 텍스트를 입력하세요..." maxlength="1000"></textarea>
+                <div class="panel-footer">
+                    <span class="char-counter" id="charCounter">0 / 1000자</span>
+                </div>
+            </div>
+
+            <!-- 번역 실행 컨트롤 영역 -->
+            <div class="control-panel" id="controlPanel">
+                <button type="button" class="btn-translate" id="btnTranslate">
+                    <span class="btn-text">러시아어로 번역하기</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </div>
+
+            <!-- 출력 영역 (러시아어) -->
+            <div class="output-panel" id="outputPanel">
+                <div class="panel-header">
+                    <span class="lang-badge">러시아어 (Russian)</span>
+                    <button type="button" class="btn-copy" id="btnCopy" title="번역 결과 복사">복사</button>
+                </div>
+                <!-- 번역 결과가 표시되는 엘리먼트 -->
+                <div class="result-container" id="resultContainer">
+                    <p class="placeholder-text" id="placeholderText">번역 결과가 여기에 표시됩니다.</p>
+                    <p class="result-text" id="resultText" style="display: none;"></p>
+                    <!-- 로딩 스피너 -->
+                    <div class="loader" id="loader" style="display: none;">
+                        <div class="spinner"></div>
+                        <span class="loading-text">번역 중...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 번역 기록(히스토리) 섹션 -->
+        <section class="history-section" id="historySection">
+            <div class="history-header">
+                <h2>최근 번역 기록</h2>
+                <button type="button" class="btn-clear-history" id="btnClearHistory">기록 지우기</button>
+            </div>
+            <ul class="history-list" id="historyList">
+                <li class="empty-history" id="emptyHistory">최근 번역 기록이 없습니다.</li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- JavaScript 파일 링크 -->
+    <script src="index.js"></script>
+</body>
+</html>
